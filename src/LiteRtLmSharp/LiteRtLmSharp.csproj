@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LiteRtLmSharp</AssemblyName>
+    <RootNamespace>LiteRtLmSharp</RootNamespace>
+
+    <PackageId>LiteRtLmSharp</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Scott Mansfield</Authors>
+    <Description>A minimal, idiomatic .NET binding for Google's LiteRT-LM C API — run on-device LLMs (Gemma, etc.) in-process via P/Invoke. LiteRT is a trademark of Google LLC; this is not an official Google product.</Description>
+    <Packagelicense>MIT</Packagelicense>
+    <PackageTags>litert;litert-lm;llm;gemma;on-device;ai;pinvoke;interop</PackageTags>
+  </PropertyGroup>
+
+</Project>

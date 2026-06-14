@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+# native runtime + model weights are not redistributed here — fetch them separately
+*.dll
+*.litertlm
