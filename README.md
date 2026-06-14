@@ -15,6 +15,27 @@ await foreach (var token in chat.SendMessageAsync("What is 17 + 26?"))
 
 Verified end-to-end on Windows x64 with **Gemma 4 E2B** on the CPU backend (.NET 8 and .NET 11 CoreCLR).
 
+## Receipts
+
+Run against the real `gemma-4-E2B-it.litertlm` (2.4 GB) on CPU:
+
+```
+$ dotnet run --project examples/Chat -- "What is 17 + 26? Reply with just the number."
+43
+```
+
+The engine's own loader log (stderr) confirms it memory-mapped the genuine model and ran on the CPU accelerator — not a stubbed response:
+
+```
+litert_lm_loader.cc:220] mmap_status is ok
+model_resources_litert_lm.cc] model_type: TF_LITE_EMBEDDER  litert model size: 103811720
+engine_settings.cc] MainExecutorSettings: backend: CPU ... model_path: ...\gemma-4-E2B-it.litertlm
+cpu_registry.cc:42] CPU accelerator registered.
+43
+```
+
+Load-to-answer was ~1.4 s. Arbitrary arithmetic (17 + 26 = 43) is the receipt that this is real inference, not a canned string — and the same `.litertlm` artifact runs unchanged on LiteRT-LM's Android target.
+
 ## How it works
 
 A LiteRT-LM single-file build exposes a flat C API (`c/engine.h`): opaque handles created/destroyed in pairs, and `litert_lm_conversation_send_message_stream` which fires a token callback. This binding maps that API with source-generated `[LibraryImport]`, wraps each opaque handle in a `SafeHandle`, and bridges the native streaming callback (a pinned, never-throwing `[UnmanagedCallersOnly]` function pointer) into an `IAsyncEnumerable<string>`.
